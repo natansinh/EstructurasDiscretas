@@ -1,3 +1,6 @@
+module Practica5 where
+import Auxiliar
+
 {- Función: hollerBack
 Descripción: toma una cadena de letras minúsculas y devuelve la cadena en mayúsculas y su orden original
 Uso: hollerBack "haskell" = HASKELL 
@@ -46,3 +49,14 @@ rota xs 0 = xs
 rota (x:xs) n
     | n < 0 = error "Introduzca un número natural"
     | otherwise = rota (xs ++ [x]) (n - 1)
+
+
+{- Función: extranio
+Descripción: toma un número entero y lo transforma con multiplicaciones y divisiones hasta volverlo 1, sin usar decimales.
+Uso: extranio 13 = [13 ,40 ,20 ,10 ,5 ,16 ,8 ,4 ,2 ,1] 
+-}
+extranio :: Int -> [Int]
+extranio 1 = [1]
+extranio n 
+    | esPar n = n : extranio (mitad n)
+    | otherwise = n : extranio (tripleMas n)
