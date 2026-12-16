@@ -15,3 +15,34 @@ decimalBinario :: Int -> [Int]
 decimalBinario 0 = [0]
 decimalBinario 1 = [1]
 decimalBinario n = decimalBinario (div n 2) ++ [mod n 2]
+
+{- Función: replica
+Descripción: la función toma dos enteros y devuelve el primer entero repetido las veces del segundo entero.
+Uso: replica 2 5 = [2,2,2,2,2] 
+-}
+replica :: Int -> Int -> [Int]
+replica x 0 = []
+replica x n = if n<0 then error "Introduzca números naturales" else x:replica x (n-1)
+
+{- Función: recuperaElemento 
+Descripción: La función toma una lista y un número, y devuelve el elemento de la lista que se encuentre en la posición especificada.
+Uso: recuperaElemento [2, 4, 6] 1 = 4
+-}
+recuperaElemento :: [a] -> Int -> a
+recuperaElemento [] _ = error "índice inválido"
+recuperaElemento (x:xs) 0 = x
+recuperaElemento (x:xs) n
+    | n < 0 = error "Índice inválido"
+    | otherwise = recuperaElemento xs (n - 1)
+
+
+{- Función: rota
+Descripción: manda la cabeza de la lista n veces al final.
+Uso: rota [1, 2, 3, 4, 5] 2 = [3, 4, 5, 1, 2] 
+-}
+rota :: [a] -> Int -> [a]
+rota [] _ = []
+rota xs 0 = xs
+rota (x:xs) n
+    | n < 0 = error "Introduzca un número natural"
+    | otherwise = rota (xs ++ [x]) (n - 1)
