@@ -1,4 +1,5 @@
-data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
+module Practica6 where
+import Auxiliar
 
 {- Función: nVacios
 Descripción: nos dice el total de nodos vacíos.
@@ -26,3 +27,31 @@ maximo (AB n Vacio Vacio) = n
 maximo (AB n ti Vacio)    = max n (maximo ti)
 maximo (AB n Vacio td)    = max n (maximo td)
 maximo (AB n ti td)       = max n (max (maximo ti) (maximo td))
+
+{- Función: recorrido
+Descripción: devuelve la lista de un árbol binario recorrido InOrden
+Uso: recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) = [4 ,3 ,5]
+-}
+recorrido :: Arbol a -> [a]
+recorrido Vacio        = []
+recorrido (AB n ti td) = recorrido ti ++ [n] ++ recorrido td
+
+{- Función: esBalanceado
+Descripción: nos dice si un árbol está balanceado o no
+Uso: esBalanceado ( AB 1 ( AB 2 Vacio Vacio ) ( AB 3 Vacio Vacio ) ) = True
+-}
+esBalanceado :: Arbol a -> Bool
+esBalanceado Vacio = True
+esBalanceado (AB _ ti td) =
+  abs (altura ti - altura td) <= 1 && esBalanceado ti && esBalanceado td
+
+{- Función: listaArbol
+Descripción: Convierte una lista en un árbol binario de búqueda.
+Uso: listaArbol [5 ,3 ,7 ,1 ,9] = AB 5 ( AB 3 ( AB 1 Vacio Vacio ) Vacio ) ( AB 7 Vacio ( AB 9 Vacio Vacio ) )
+-}
+listaArbol :: Ord a => [a] -> Arbol a
+listaArbol []     = Vacio
+listaArbol (x:xs) = AB x (listaArbol menores) (listaArbol mayores)
+  where
+    menores = [y | y <- xs, y < x]
+    mayores = [y | y <- xs, y >= x]
