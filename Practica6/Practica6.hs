@@ -22,18 +22,18 @@ Descripción: te dice cuál es el nodo de mayor valor en un árbol binario de n�
 Uso: maximo ( AB 9.0 ( AB 4.0 Vacio ( AB 5.0 Vacio ( AB 6.1 Vacio Vacio )) ) Vacio ) = 9.0 
 -}
 maximo :: Arbol Float -> Float
-maximo Vacio           = error "Falta de valores"
+maximo Vacio = error "Falta de valores"
 maximo (AB n Vacio Vacio) = n
-maximo (AB n ti Vacio)    = max n (maximo ti)
-maximo (AB n Vacio td)    = max n (maximo td)
-maximo (AB n ti td)       = max n (max (maximo ti) (maximo td))
+maximo (AB n ti Vacio) = max n (maximo ti)
+maximo (AB n Vacio td) = max n (maximo td)
+maximo (AB n ti td) = max n (max (maximo ti) (maximo td))
 
 {- Función: recorrido
 Descripción: devuelve la lista de un árbol binario recorrido InOrden
 Uso: recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) = [4 ,3 ,5]
 -}
 recorrido :: Arbol a -> [a]
-recorrido Vacio        = []
+recorrido Vacio = []
 recorrido (AB n ti td) = recorrido ti ++ [n] ++ recorrido td
 
 {- Función: esBalanceado
